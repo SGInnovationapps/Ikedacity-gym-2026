@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>池田市民総体 体操競技大会｜事前アンケート</title>
+<style>
+  :root{
+    --navy:#0B2545;
+    --blue-c:#0B5FA5;
+    --blue-b:#0E7FA6;
+    --blue-a:#12A7C0;
+    --bg:#EFF6FB;
+    --card:#FFFFFF;
+    --border:#DBEAF3;
+    --muted:#5C7188;
+    --grad:linear-gradient(135deg,#0B5FA5,#12A7C0);
+    --danger:#C0392B;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--navy);
+    padding-bottom:96px;
+  }
+  header.top{
+    background:var(--grad);
+    color:#fff;
+    padding:28px 20px 34px;
+    border-radius:0 0 28px 28px;
+  }
+  header.top .eyebrow{
+    font-size:12px;
+    letter-spacing:.12em;
+    opacity:.85;
+    margin-bottom:6px;
+  }
+  header.top h1{
+    margin:0 0 10px;
+    font-size:21px;
+    line-height:1.5;
+    font-weight:800;
+  }
+  header.top p{
+    margin:0;
+    font-size:13px;
+    line-height:1.7;
+    opacity:.95;
+  }
+  main{
+    max-width:640px;
+    margin:0 auto;
+    padding:18px 16px 0;
+  }
+  .card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:18px 18px 20px;
+    margin-bottom:16px;
+    box-shadow:0 2px 10px rgba(11,95,165,.05);
+  }
+  .card h2{
+    font-size:15px;
+    margin:0 0 14px;
+    color:var(--blue-c);
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .card h2 .num{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:22px;height:22px;
+    border-radius:50%;
+    background:var(--blue-c);
+    color:#fff;
+    font-size:12px;
+    font-weight:700;
+  }
+  label.field{
+    display:block;
+    margin-bottom:14px;
+  }
+  label.field span.lbl{
+    display:block;
+    font-size:13px;
+    font-weight:700;
+    margin-bottom:6px;
+    color:var(--navy);
+  }
+  label.field span.lbl .req{
+    color:var(--danger);
+    font-weight:700;
+    margin-left:4px;
+    font-size:12px;
+  }
+  input[type="text"], input[type="email"], input[type="tel"], textarea{
+    width:100%;
+    padding:11px 12px;
+    border:1px solid var(--border);
+    border-radius:10px;
+    font-size:15px;
+    font-family:inherit;
+    background:#FBFDFE;
+    color:var(--navy);
+  }
+  input:focus, textarea:focus, input[type="radio"]:focus-visible{
+    outline:2px solid var(--blue-a);
+    outline-offset:1px;
+  }
+  textarea{ min-height:70px; resize:vertical; }
+
+  .radio-group{
+    display:flex;
+    gap:10px;
+  }
+  .radio-opt{
+    flex:1;
+    position:relative;
+  }
+  .radio-opt input{
+    position:absolute;
+    opacity:0;
+    inset:0;
+    width:100%;height:100%;
+    cursor:pointer;
+    margin:0;
+  }
+  .radio-opt .box{
+    border:1.5px solid var(--border);
+    border-radius:10px;
+    padding:12px 10px;
+    text-align:center;
+    font-weight:700;
+    font-size:14px;
+    color:var(--muted);
+    transition:.15s;
+  }
+  .radio-opt input:checked + .box{
+    border-color:var(--blue-c);
+    background:#EAF4FB;
+    color:var(--blue-c);
+  }
+
+  #countSection{ transition:opacity .2s; }
+  #countSection.hidden{ display:none; }
+  .skip-note{
+    font-size:13px;
+    color:var(--muted);
+    background:#F3F7FA;
+    border-radius:10px;
+    padding:12px;
+    margin-bottom:4px;
+  }
+
+  .class-card{
+    border:1px solid var(--border);
+    border-radius:14px;
+    overflow:hidden;
+    margin-bottom:14px;
+  }
+  .class-card__head{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:11px 14px;
+    color:#fff;
+  }
+  .class-card__head .badge{
+    width:26px;height:26px;
+    border-radius:50%;
+    background:rgba(255,255,255,.25);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:14px;
+  }
+  .class-card__head .title{
+    flex:1;
+    font-size:13.5px;
+    font-weight:700;
+    line-height:1.4;
+  }
+  .class-card__head .subtotal{
+    font-size:12px;
+    white-space:nowrap;
+    font-variant-numeric:tabular-nums;
+  }
+  .class-card__head .subtotal b{
+    font-size:16px;
+    margin:0 2px;
+  }
+  table.matrix{
+    width:100%;
+    border-collapse:collapse;
+    background:#fff;
+  }
+  table.matrix th, table.matrix td{
+    padding:9px 8px;
+    text-align:center;
+    border-bottom:1px solid var(--border);
+    font-size:13px;
+  }
+  table.matrix thead th{
+    background:#F6FAFD;
+    color:var(--muted);
+    font-weight:700;
+    font-size:12px;
+  }
+  table.matrix tbody th{
+    text-align:left;
+    font-weight:700;
+    color:var(--navy);
+    width:34%;
+  }
+  table.matrix tr:last-child td, table.matrix tr:last-child th{ border-bottom:none; }
+  table.matrix input[type="number"]{
+    width:64px;
+    padding:7px 4px;
+    text-align:center;
+    border:1px solid var(--border);
+    border-radius:8px;
+    font-size:15px;
+    font-variant-numeric:tabular-nums;
+  }
+
+  button#submitBtn{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:var(--grad);
+    color:#fff;
+    font-size:16px;
+    font-weight:800;
+    cursor:pointer;
+    letter-spacing:.02em;
+  }
+  button#submitBtn:disabled{ opacity:.6; cursor:default; }
+
+  .error-msg{
+    color:var(--danger);
+    font-size:13px;
+    margin-top:8px;
+    display:none;
+  }
+
+  .sticky-total{
+    position:sticky;
+    bottom:14px;
+    margin:0 16px 14px;
+    max-width:608px;
+    margin-left:auto;margin-right:auto;
+    background:var(--navy);
+    color:#fff;
+    border-radius:14px;
+    padding:12px 18px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    box-shadow:0 6px 18px rgba(11,37,69,.28);
+    font-size:13px;
+  }
+  .sticky-total b{
+    font-size:22px;
+    font-variant-numeric:tabular-nums;
+    margin-left:6px;
+  }
+
+  #thanks{
+    display:none;
+    max-width:640px;
+    margin:60px auto;
+    padding:0 20px;
+    text-align:center;
+  }
+  #thanks .check{
+    width:56px;height:56px;
+    border-radius:50%;
+    background:var(--grad);
+    color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    margin:0 auto 16px;
+    font-size:28px;
+  }
+  #thanks h2{ font-size:19px; margin:0 0 10px; }
+  #thanks p{ font-size:14px; color:var(--muted); line-height:1.8; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="eyebrow">2026年度（第74回）池田市民総合体育大会 体操競技大会</div>
+  <h1>事前アンケート</h1>
+  <p>正式な参加申込みの前に、大会運営の準備（表彰品・器具の手配など）のため、各クラブの参加予定人数を確認させてください。実際の申込み人数と多少ずれても問題ありません。回答は池田市体操協会が大会準備のみに使用します。</p>
+</header>
+
+<main>
+  <form id="surveyForm">
+
+    <div class="card">
+      <h2><span class="num">1</span>クラブ情報</h2>
+      <label class="field">
+        <span class="lbl">クラブ名<span class="req">必須</span></span>
+        <input type="text" id="clubName" required placeholder="例）ドラゴン体操教室">
+      </label>
+      <label class="field">
+        <span class="lbl">ご担当者名<span class="req">必須</span></span>
+        <input type="text" id="contactName" required placeholder="例）山田 太郎">
+      </label>
+      <label class="field" style="margin-bottom:0">
+        <span class="lbl">連絡先（メールまたは電話）<span class="req">必須</span></span>
+        <input type="text" id="contact" required placeholder="例）example@mail.com ／ 090-1234-5678">
+      </label>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">2</span>参加の可否</h2>
+      <div class="radio-group">
+        <label class="radio-opt">
+          <input type="radio" name="participation" value="参加する" required>
+          <span class="box">参加する</span>
+        </label>
+        <label class="radio-opt">
+          <input type="radio" name="participation" value="参加しない" required>
+          <span class="box">参加しない</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="card" id="countSection">
+      <h2><span class="num">3</span>クラス別 出場見込み人数</h2>
+      <p class="skip-note" id="skipNote" style="display:none">「参加しない」を選択したため、人数の入力は不要です。</p>
+      <div id="matrixWrap"></div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">4</span>備考（任意）</h2>
+      <textarea id="remarks" placeholder="運営側への連絡事項があればご記入ください"></textarea>
+    </div>
+
+    <button type="submit" id="submitBtn">回答を送信する</button>
+    <div class="error-msg" id="errorMsg">送信に失敗しました。通信環境をご確認のうえ、もう一度お試しください。</div>
+
+  </form>
+
+  <div class="sticky-total" id="stickyTotal">
+    <span>現在の入力合計</span>
+    <span><b id="grandTotal">0</b>名</span>
+  </div>
+</main>
+
+<div id="thanks">
+  <div class="check">✓</div>
+  <h2>ご回答ありがとうございました</h2>
+  <p>アンケートの内容を受け付けました。<br>正式な参加申込みについては、後日あらためてメールでご案内いたします。</p>
+</div>
+
+<script>
+  // ここに、GASウェブアプリのデプロイURLを設定してください
+  const GAS_URL = "https://script.google.com/macros/s/XXXXXXXXXXXXXXXXXXXX/exec";
+
+  const CLASSES = [
+    { key:"C", label:"Ｃクラス", sub:"（2種目）", color:"var(--blue-c)",
+      groups:[["幼児","infant"],["小1〜3","low"],["小4〜6","high"]] },
+    { key:"B", label:"Ｂクラス", sub:"（3種目）", color:"var(--blue-b)",
+      groups:[["小1〜3","low"],["小4〜6","high"],["中学生","jr"]] },
+    { key:"A", label:"Ａクラス", sub:"（3種目）", color:"var(--blue-a)",
+      groups:[["小1〜3","low"],["小4〜6","high"],["中学生","jr"]] },
+  ];
+
+  const matrixWrap = document.getElementById("matrixWrap");
+
+  CLASSES.forEach(cls => {
+    const card = document.createElement("div");
+    card.className = "class-card";
+
+    const rows = cls.groups.map(([label, gkey]) => `
+      <tr>
+        <th>${label}</th>
+        <td><input type="number" min="0" inputmode="numeric" data-key="${cls.key}_${gkey}_m" value=""></td>
+        <td><input type="number" min="0" inputmode="numeric" data-key="${cls.key}_${gkey}_f" value=""></td>
+      </tr>
+    `).join("");
+
+    card.innerHTML = `
+      <div class="class-card__head" style="background:${cls.color}">
+        <span class="badge">${cls.key}</span>
+        <span class="title">${cls.label} <span style="font-weight:400;opacity:.9">${cls.sub}</span></span>
+        <span class="subtotal">小計<b id="subtotal-${cls.key}">0</b>名</span>
+      </div>
+      <table class="matrix">
+        <thead><tr><th></th><th>男子</th><th>女子</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    `;
+    matrixWrap.appendChild(card);
+  });
+
+  const allInputs = () => Array.from(document.querySelectorAll("table.matrix input[type=number]"));
+
+  function recalc(){
+    let grand = 0;
+    CLASSES.forEach(cls => {
+      let sub = 0;
+      allInputs().forEach(inp => {
+        if (inp.dataset.key.startsWith(cls.key + "_")) sub += Number(inp.value) || 0;
+      });
+      document.getElementById("subtotal-" + cls.key).textContent = sub;
+      grand += sub;
+    });
+    document.getElementById("grandTotal").textContent = grand;
+  }
+  matrixWrap.addEventListener("input", recalc);
+
+  // 参加可否トグル
+  const countSection = document.getElementById("countSection");
+  const skipNote = document.getElementById("skipNote");
+  const stickyTotal = document.getElementById("stickyTotal");
+  document.querySelectorAll('input[name="participation"]').forEach(r => {
+    r.addEventListener("change", () => {
+      const notJoining = r.value === "参加しない" && r.checked;
+      if (notJoining) {
+        matrixWrap.style.display = "none";
+        skipNote.style.display = "block";
+        stickyTotal.style.display = "none";
+      } else if (r.checked) {
+        matrixWrap.style.display = "block";
+        skipNote.style.display = "none";
+        stickyTotal.style.display = "flex";
+      }
+    });
+  });
+
+  // 送信
+  const form = document.getElementById("surveyForm");
+  const submitBtn = document.getElementById("submitBtn");
+  const errorMsg = document.getElementById("errorMsg");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    errorMsg.style.display = "none";
+
+    const participationEl = document.querySelector('input[name="participation"]:checked');
+    if (!participationEl) { return; }
+
+    const counts = {};
+    allInputs().forEach(inp => { counts[inp.dataset.key] = Number(inp.value) || 0; });
+
+    const payload = {
+      clubName: document.getElementById("clubName").value.trim(),
+      contactName: document.getElementById("contactName").value.trim(),
+      contact: document.getElementById("contact").value.trim(),
+      participation: participationEl.value,
+      counts: participationEl.value === "参加する" ? counts : {},
+      remarks: document.getElementById("remarks").value.trim(),
+    };
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "送信中…";
+
+    try {
+      const res = await fetch(GAS_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload),
+      });
+      const json = await res.json();
+      if (json.status !== "ok") throw new Error(json.message || "unknown error");
+
+      form.style.display = "none";
+      stickyTotal.style.display = "none";
+      document.getElementById("thanks").style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch (err) {
+      errorMsg.style.display = "block";
+      submitBtn.disabled = false;
+      submitBtn.textContent = "回答を送信する";
+    }
+  });
+</script>
+</body>
+</html>
