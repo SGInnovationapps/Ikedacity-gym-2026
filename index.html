@@ -99,7 +99,7 @@
     margin-left:4px;
     font-size:12px;
   }
-  input[type="text"], input[type="email"], input[type="tel"], textarea{
+  input[type="text"], input[type="email"], input[type="tel"], textarea, select{
     width:100%;
     padding:11px 12px;
     border:1px solid var(--border);
@@ -109,11 +109,25 @@
     background:#FBFDFE;
     color:var(--navy);
   }
-  input:focus, textarea:focus, input[type="radio"]:focus-visible{
+  select{
+    appearance:none;
+    -webkit-appearance:none;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='9'><path d='M1 1l6 6 6-6' stroke='%235C7188' stroke-width='2' fill='none' fill-rule='evenodd'/></svg>");
+    background-repeat:no-repeat;
+    background-position:right 14px center;
+    padding-right:36px;
+  }
+  input:focus, textarea:focus, select:focus, input[type="radio"]:focus-visible{
     outline:2px solid var(--blue-a);
     outline-offset:1px;
   }
   textarea{ min-height:70px; resize:vertical; }
+  .reload-note{
+    font-size:12px;
+    color:var(--danger);
+    margin-top:6px;
+  }
+  .reload-note a{ color:var(--blue-c); font-weight:700; }
 
   .radio-group{
     display:flex;
@@ -288,6 +302,14 @@
   }
   #thanks h2{ font-size:19px; margin:0 0 10px; }
   #thanks p{ font-size:14px; color:var(--muted); line-height:1.8; }
+
+  footer.credit{
+    text-align:center;
+    padding:22px 20px 30px;
+    font-size:12px;
+    color:var(--muted);
+    letter-spacing:.02em;
+  }
 </style>
 </head>
 <body>
@@ -305,15 +327,16 @@
       <h2><span class="num">1</span>クラブ情報</h2>
       <label class="field">
         <span class="lbl">クラブ名<span class="req">必須</span></span>
-        <input type="text" id="clubName" required placeholder="例）ドラゴン体操教室">
-      </label>
-      <label class="field">
-        <span class="lbl">ご担当者名<span class="req">必須</span></span>
-        <input type="text" id="contactName" required placeholder="例）山田 太郎">
+        <select id="clubName" required>
+          <option value="">読み込み中…</option>
+        </select>
+        <div class="reload-note" id="clubReload" style="display:none">
+          クラブ一覧の取得に失敗しました。<a href="#" id="clubReloadLink">再読み込み</a>
+        </div>
       </label>
       <label class="field" style="margin-bottom:0">
-        <span class="lbl">連絡先（メールまたは電話）<span class="req">必須</span></span>
-        <input type="text" id="contact" required placeholder="例）example@mail.com ／ 090-1234-5678">
+        <span class="lbl">ご担当者名<span class="req">必須</span></span>
+        <input type="text" id="contactName" required placeholder="例）山田 太郎">
       </label>
     </div>
 
@@ -356,8 +379,10 @@
 <div id="thanks">
   <div class="check">✓</div>
   <h2>ご回答ありがとうございました</h2>
-  <p>アンケートの内容を受け付けました。<br>正式な参加申込みについては、後日あらためてメールでご案内いたします。</p>
+  <p>アンケートの内容を受け付けました。<br>正式な参加申込みについては、後日あらためて協会よりご案内いたします。</p>
 </div>
+
+<footer class="credit">Powered by Spiral Gymnastics Innovation</footer>
 
 <script>
   // ここに、GASウェブアプリのデプロイURLを設定してください
@@ -371,6 +396,34 @@
     { key:"A", label:"Ａクラス", sub:"（3種目）", color:"var(--blue-a)",
       groups:[["小1〜3","low"],["小4〜6","high"],["中学生","jr"]] },
   ];
+
+  // クラブ名プルダウンの選択肢を、スプレッドシートの「設定」シートから取得
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  }
+  async function loadClubs(){
+    const sel = document.getElementById("clubName");
+    const reloadNote = document.getElementById("clubReload");
+    reloadNote.style.display = "none";
+    sel.innerHTML = '<option value="">読み込み中…</option>';
+    try{
+      const res = await fetch(GAS_URL);
+      const json = await res.json();
+      if (json.status !== "ok" || !Array.isArray(json.clubs) || json.clubs.length === 0) {
+        throw new Error("empty club list");
+      }
+      sel.innerHTML = '<option value="" disabled selected>選択してください</option>' +
+        json.clubs.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+    } catch (err) {
+      sel.innerHTML = '<option value="">（取得できませんでした）</option>';
+      reloadNote.style.display = "block";
+    }
+  }
+  document.getElementById("clubReloadLink").addEventListener("click", (e) => {
+    e.preventDefault();
+    loadClubs();
+  });
+  loadClubs();
 
   const matrixWrap = document.getElementById("matrixWrap");
 
@@ -453,7 +506,6 @@
     const payload = {
       clubName: document.getElementById("clubName").value.trim(),
       contactName: document.getElementById("contactName").value.trim(),
-      contact: document.getElementById("contact").value.trim(),
       participation: participationEl.value,
       counts: participationEl.value === "参加する" ? counts : {},
       remarks: document.getElementById("remarks").value.trim(),
